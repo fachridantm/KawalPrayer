@@ -24,7 +24,9 @@ Built with the **Outivox** visual identity using the **Outivox Design Token Syst
 ## Installation
 
 1. Download the latest `KawalPrayer-v*.dmg` from [GitHub Releases](https://github.com/fachridantm/KawalPrayer/releases/latest).
-2. Open the downloaded `.dmg` file and drag `KawalPrayer.app` into your `/Applications` folder.
+2. Open the downloaded `.dmg` file and drag `Kawal Prayer.app` into your `/Applications` folder.
+
+> Upgrading from an older release? The app bundle is now named `Kawal Prayer.app`. Remove the old `KawalPrayer.app` from `/Applications` after dragging in the new one, so macOS does not keep two copies installed.
 
 ### Opening the App (Bypassing macOS Gatekeeper)
 
@@ -33,7 +35,7 @@ Because `Kawal Prayer` is ad-hoc signed without a paid Apple Developer ID certif
 You can allow it using either method below:
 
 #### Option 1: System Settings (Recommended)
-1. Double-click `KawalPrayer.app` in `/Applications` (or right-click → **Open**) and click **Done** / **Cancel** on the warning dialog.
+1. Double-click `Kawal Prayer.app` in `/Applications` (or right-click → **Open**) and click **Done** / **Cancel** on the warning dialog.
 2. Open **System Settings** → **Privacy & Security**.
 3. Scroll down to the **Security** section.
 4. Click **Open Anyway** next to the message about `Kawal Prayer`, then confirm with **Open**.
@@ -41,9 +43,9 @@ You can allow it using either method below:
 #### Option 2: Terminal
 Run the following command to clear the macOS quarantine attribute:
 ```bash
-xattr -cr /Applications/KawalPrayer.app
+xattr -cr "/Applications/Kawal Prayer.app"
 ```
-Then open `KawalPrayer.app` normally from `/Applications` or Spotlight.
+Then open `Kawal Prayer.app` normally from `/Applications` or Spotlight.
 
 ---
 

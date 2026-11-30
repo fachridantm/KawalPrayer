@@ -313,7 +313,7 @@ final class UpdateService: NSObject {
         let currentPID = ProcessInfo.processInfo.processIdentifier
         let bundlePath = Bundle.main.bundleURL.path
         let targetAppPath = bundlePath.hasPrefix("/Applications")
-            ? "/Applications/KawalPrayer.app"
+            ? "/Applications/Kawal Prayer.app"
             : bundlePath
 
         let script = """
@@ -327,11 +327,17 @@ final class UpdateService: NSObject {
         MOUNT_DIR=$(mktemp -d /tmp/kawal_mount.XXXXXX)
         hdiutil attach "\(localURL.path)" -nobrowse -mountpoint "$MOUNT_DIR" -quiet
 
-        if [ -d "$MOUNT_DIR/KawalPrayer.app" ]; then
+        # Locate the app bundle inside the DMG regardless of the bundle name
+        APP_SRC=$(find "$MOUNT_DIR" -maxdepth 1 -name "*.app" -type d | head -n 1)
+        if [ -n "$APP_SRC" ]; then
             rm -rf "\(targetAppPath)"
-            cp -R "$MOUNT_DIR/KawalPrayer.app" "\(targetAppPath)"
+            cp -R "$APP_SRC" "\(targetAppPath)"
             xattr -cr "\(targetAppPath)" 2>/dev/null || true
             codesign --force --deep --sign - "\(targetAppPath)" 2>/dev/null || true
+            # Drop pre-rename installs left behind by older versions
+            case "\(targetAppPath)" in
+                /Applications/*) rm -rf "/Applications/KawalPrayer.app" ;;
+            esac
         fi
 
         hdiutil detach "$MOUNT_DIR" -quiet 2>/dev/null || true

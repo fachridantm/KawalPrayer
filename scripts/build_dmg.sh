@@ -20,7 +20,7 @@ xcodebuild \
     CODE_SIGNING_REQUIRED=NO \
     CODE_SIGNING_ALLOWED=NO
 
-APP_PATH="$BUILD_DIR/Build/Products/Release/KawalPrayer.app"
+APP_PATH="$BUILD_DIR/Build/Products/Release/Kawal Prayer.app"
 
 if [ ! -d "$APP_PATH" ]; then
     echo "Error: Build failed, $APP_PATH not found."

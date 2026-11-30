@@ -69,15 +69,19 @@ xcodebuild \
 echo "==> Building release DMG (${DMG_NAME})..."
 ./scripts/build_dmg.sh
 
-if [ -d "/Applications/KawalPrayer.app" ]; then
-    echo "==> Updating /Applications/KawalPrayer.app..."
+APP_SRC="build/Build/Products/Release/Kawal Prayer.app"
+APP_DEST="/Applications/Kawal Prayer.app"
+LEGACY_APP="/Applications/KawalPrayer.app"
+
+if [ -d "$APP_DEST" ] || [ -d "$LEGACY_APP" ]; then
+    echo "==> Installing $APP_DEST..."
     pkill -x KawalPrayer 2>/dev/null || true
     sleep 1
-    rm -rf /Applications/KawalPrayer.app
-    cp -R "build/Build/Products/Release/KawalPrayer.app" /Applications/KawalPrayer.app
-    xattr -cr /Applications/KawalPrayer.app
-    codesign --force --deep --sign - /Applications/KawalPrayer.app
-    open -n /Applications/KawalPrayer.app || true
+    rm -rf "$APP_DEST" "$LEGACY_APP"
+    cp -R "$APP_SRC" "$APP_DEST"
+    xattr -cr "$APP_DEST"
+    codesign --force --deep --sign - "$APP_DEST"
+    open -n "$APP_DEST" || true
 fi
 
 echo "==> Committing and tagging ${TAG}..."
