@@ -18,6 +18,9 @@ DerivedData/
 *.dSYM.zip
 *.dSYM
 
+# Intellij
+.idea/*
+
 # Temporary DMG packaging files
 dmg_tmp/
 *.dmg
